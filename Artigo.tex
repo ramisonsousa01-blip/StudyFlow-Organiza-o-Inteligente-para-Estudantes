@@ -1,0 +1,362 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+% Dados gerais do evento: substituir somente se o professor exigir
+% submissão a um evento específico.
+\title{StudyFlow: Organização Inteligente para Estudantes\\
+\medskip
+\small{\textit{StudyFlow: Smart Organization for Students}}}
+
+% ATENÇÃO: conferir a grafia dos nomes e acrescentar os professores
+% responsáveis, deixando o professor da disciplina por último.
+\author{Alexandre Santos\inst{1}, Ian Ricardo\inst{1},
+Keyllane Laissa\inst{1}, Ramison Santos\inst{1},
+Wendel Tavares\inst{1}, Marcus Vinicios\inst{1}, Algusto\inst{1}}
+
+\address{Instituto Federal do Pará -- Campus Bragança (IFPA)\\
+Bragança -- PA -- Brasil\\
+% Conferir e completar os e-mails dos autores antes da entrega.
+\email{Contato dos autores: inserir e-mails institucionais ou autorizados}
+}
+
+\begin{document}
+\maketitle
+
+\begin{resumo}
+A organização das atividades escolares representa um desafio para estudantes que
+precisam administrar disciplinas, avaliações, trabalhos e períodos de estudo.
+Este artigo apresenta o StudyFlow, uma proposta de aplicação digital voltada
+ao planejamento da rotina acadêmica. A solução reúne recursos de organização,
+como agenda de atividades, registro de avaliações e trabalhos, acompanhamento
+de notas, lembretes e um modo de concentração baseado na técnica Pomodoro.
+O objetivo é oferecer, em uma única interface, ferramentas que apoiem o
+planejamento e a autonomia dos estudantes. O desenvolvimento da proposta foi
+orientado por pesquisa bibliográfica, análise de ferramentas de produtividade
+e definição das funcionalidades e da interface do sistema. São apresentados
+os requisitos, o fluxo de utilização e as telas planejadas para a aplicação.
+Como resultados esperados, busca-se facilitar o acompanhamento dos compromissos
+escolares, tornar as tarefas mais visíveis e apoiar a organização do tempo.
+A efetividade dessas contribuições deverá ser verificada em avaliações futuras
+com usuários, não sendo tratada neste trabalho como resultado já comprovado.
+\end{resumo}
+
+\palavraschave{tecnologia educacional; organização acadêmica; produtividade;
+gerenciamento do tempo; Pomodoro.}
+
+\section{Introdução}
+
+A presença das tecnologias digitais no cotidiano modificou a maneira como as
+pessoas acessam informações, se comunicam e realizam diferentes atividades.
+No contexto educacional, computadores e dispositivos móveis permitem consultar
+materiais, acompanhar conteúdos e utilizar ferramentas de apoio à aprendizagem.
+Esses recursos podem ampliar as possibilidades de organização dos estudos,
+desde que sejam utilizados com objetivos definidos e de maneira adequada às
+necessidades dos estudantes. A adoção de ferramentas digitais, entretanto,
+não resolve automaticamente as dificuldades de aprendizagem ou de planejamento.
+É necessário que as soluções sejam compreensíveis, acessíveis e compatíveis
+com a rotina de quem as utiliza. Nesse cenário, aplicações voltadas à vida
+acadêmica podem reunir informações que normalmente ficam distribuídas entre
+agendas, anotações, mensagens e lembretes. A proposta do StudyFlow parte dessa
+possibilidade: utilizar uma aplicação para concentrar informações escolares
+e apoiar o estudante na visualização de suas responsabilidades.
+
+Apesar da disponibilidade de ferramentas digitais, organizar a rotina escolar
+continua sendo uma tarefa que exige planejamento e acompanhamento. Um estudante
+pode precisar controlar atividades de várias disciplinas, datas de provas,
+prazos de trabalhos, notas obtidas e horários disponíveis para estudar. Quando
+essas informações ficam espalhadas em diferentes meios, torna-se mais difícil
+acompanhar pendências e identificar quais tarefas precisam de atenção primeiro.
+A ausência de um planejamento visível pode contribuir para esquecimentos,
+acúmulo de atividades e utilização pouco eficiente do tempo. A autorregulação
+da aprendizagem envolve, entre outros aspectos, estabelecer objetivos, monitorar
+o próprio progresso e ajustar estratégias de estudo. Zhao et al. (2025), em
+uma meta-análise sobre ambientes de aprendizagem on-line e híbridos, identificam
+associação entre estratégias de aprendizagem autorregulada e desempenho
+acadêmico. Esse resultado reforça a relevância de apoiar a organização e o
+acompanhamento das atividades, sem significar que uma ferramenta isolada
+garanta melhoria no rendimento escolar.
+
+Além da organização de tarefas, a administração dos períodos de concentração
+também merece atenção. A técnica Pomodoro é uma estratégia de gerenciamento
+do tempo que alterna períodos de estudo e intervalos. Pesquisas recentes
+investigaram diferentes formas de realizar pausas durante sessões de estudo.
+Smits et al. (2023) compararam pausas sistemáticas, incluindo um formato
+semelhante ao Pomodoro, com pausas autorreguladas em sessões reais de estudo.
+Os autores observaram diferenças nas experiências relatadas pelos participantes,
+mas não encontraram diferença entre os grupos quanto à conclusão das tarefas.
+Em estudo posterior, Smits et al. (2025) compararam pausas autorreguladas,
+Pomodoro e Flowtime, também sem identificar diferenças gerais de produtividade,
+conclusão de tarefas ou experiência de fluxo entre as condições. Esses resultados
+indicam que a técnica pode ser oferecida como uma opção de organização do tempo,
+mas sua eficácia não deve ser presumida para todos os estudantes ou situações.
+
+Diante desse contexto, este trabalho apresenta o StudyFlow, uma aplicação
+concebida para reunir recursos de organização acadêmica em uma interface
+direcionada a estudantes. A proposta contempla o registro de tarefas, provas
+e trabalhos, a visualização de compromissos em agenda, o acompanhamento de
+notas, lembretes e um modo foco com temporizador baseado na técnica Pomodoro.
+O objetivo é facilitar a consulta das responsabilidades escolares e apoiar
+o planejamento individual, evitando que o usuário precise recorrer a diferentes
+ferramentas para acompanhar essas informações. O diferencial pretendido está
+na integração de recursos associados à rotina escolar em uma experiência
+simples e centralizada. Este artigo descreve a motivação do projeto, os estudos
+relacionados, os requisitos e a proposta de funcionamento. Também apresenta
+resultados esperados que deverão ser avaliados posteriormente com estudantes.
+
+\section{Trabalhos Relacionados}
+
+A pesquisa de Zhao et al. (2025) apresenta uma meta-análise sobre a relação
+entre estratégias de aprendizagem autorregulada e desempenho acadêmico em
+ambientes on-line e híbridos. O estudo reuniu evidências de 37 artigos,
+abrangendo 11.014 estudantes, e identificou uma associação positiva, embora
+pequena, entre estratégias de autorregulação e resultados acadêmicos. Entre
+as estratégias consideradas estão organização, gerenciamento do tempo e
+regulação do esforço. Esse trabalho relaciona-se ao StudyFlow por abordar
+comportamentos que a aplicação pretende apoiar, especialmente o planejamento
+e o acompanhamento das atividades. Entretanto, a pesquisa de Zhao et al.
+investiga a relação entre estratégias de aprendizagem e desempenho, enquanto
+o StudyFlow propõe uma ferramenta prática para registrar compromissos
+acadêmicos, acompanhar notas e organizar períodos de estudo. Portanto, o
+sistema não pretende reproduzir a investigação, mas oferecer recursos que
+possam apoiar algumas das práticas discutidas pelos autores.
+
+Smits et al. (2023) investigaram a regulação do esforço durante sessões de
+estudo, comparando pausas autorreguladas com intervalos sistemáticos, incluindo
+uma condição baseada na técnica Pomodoro. A pesquisa envolveu estudantes
+universitários em sessões de estudo realizadas em contexto cotidiano. Os
+resultados indicaram diferenças em aspectos subjetivos, como concentração,
+motivação e fadiga, mas não apontaram diferença entre as condições quanto
+à conclusão das tarefas. A relação com o StudyFlow está no modo foco, que
+oferece uma estrutura temporal para apoiar sessões de concentração e pausas.
+O diferencial da aplicação é integrar esse temporizador a recursos acadêmicos,
+como agenda, tarefas e notas, em vez de tratar o gerenciamento de pausas
+como sua única finalidade. Além disso, o StudyFlow deverá permitir que a
+técnica seja utilizada como apoio, sem afirmar que ela produz necessariamente
+melhores resultados para todos os usuários.
+
+Em outro estudo, Smits et al. (2025) compararam três estratégias de pausas:
+autorregulada, Pomodoro e Flowtime. A investigação contou com 94 estudantes
+universitários e avaliou aspectos como experiência de estudo, conclusão de
+tarefas e sensação de fluxo. Os autores não observaram diferenças gerais
+entre as condições em produtividade, conclusão das tarefas ou experiência
+de fluxo, embora tenham identificado variações em indicadores de motivação
+e fadiga ao longo das sessões. Esse estudo é relevante porque demonstra que
+a organização dos intervalos deve considerar as características e preferências
+dos estudantes. No StudyFlow, o temporizador Pomodoro é apresentado como
+uma funcionalidade de apoio, e não como uma solução universal. A proposta
+diferencia-se por combinar esse recurso com o gerenciamento de compromissos,
+avaliações, tarefas e notas em um mesmo ambiente.
+
+Além dos estudos científicos, ferramentas como Google Agenda, Trello, Notion
+e Todoist oferecem recursos de calendário, listas, organização de tarefas
+e gerenciamento de informações. Aplicações como Forest e Focus To-Do também
+apresentam mecanismos associados à concentração e ao gerenciamento do tempo.
+Essas ferramentas servem como referências funcionais para a proposta, mas
+não substituem os estudos científicos discutidos anteriormente. A contribuição
+pretendida pelo StudyFlow está na reunião de funcionalidades diretamente
+relacionadas à rotina escolar, com foco em estudantes que desejam acompanhar
+disciplinas, atividades, avaliações, notas e sessões de estudo em uma interface
+integrada.
+
+\section{Metodologia}
+
+O desenvolvimento da proposta StudyFlow foi organizado em etapas de
+levantamento do problema, pesquisa bibliográfica, análise de ferramentas
+existentes, definição dos requisitos e planejamento da interface. Inicialmente,
+foram consideradas dificuldades comuns à rotina acadêmica, como acompanhar
+prazos, distribuir o tempo entre disciplinas, lembrar datas de avaliações e
+manter um registro das notas. Em seguida, foram consultados trabalhos sobre
+autorregulação da aprendizagem e gerenciamento de pausas, além de ferramentas
+digitais de produtividade. A partir dessa análise, foram selecionadas as
+funcionalidades que compõem a proposta do sistema.
+
+\subsection{Requisitos funcionais e não funcionais}
+
+Os requisitos funcionais descrevem as operações que a aplicação deve oferecer
+ao usuário. Os requisitos não funcionais apresentam características esperadas
+de qualidade e utilização do sistema. A Tabela~\ref{tab:requisitos} resume
+os requisitos definidos para a proposta.
+
+\begin{table}[ht]
+\centering
+\caption{Requisitos funcionais e não funcionais do StudyFlow.}
+\label{tab:requisitos}
+\small
+\begin{tabular}{|p{1.7cm}|p{10.3cm}|}
+\hline
+\textbf{Código} & \textbf{Descrição} \\ \hline
+RF01 & Permitir o registro e a consulta de tarefas acadêmicas. \\ \hline
+RF02 & Permitir cadastrar provas e trabalhos com disciplina, data e horário. \\ \hline
+RF03 & Apresentar uma agenda para visualizar compromissos acadêmicos. \\ \hline
+RF04 & Permitir registrar e consultar notas por disciplina. \\ \hline
+RF05 & Disponibilizar lembretes relacionados às atividades cadastradas. \\ \hline
+RF06 & Disponibilizar um modo foco com temporizador baseado na técnica Pomodoro. \\ \hline
+RF07 & Apresentar ao usuário um resumo das atividades e informações acadêmicas cadastradas. \\ \hline
+RNF01 & Apresentar interface organizada, intuitiva e adequada a diferentes tamanhos de tela. \\ \hline
+RNF02 & Manter consistência na apresentação de datas, horários, tarefas e notas. \\ \hline
+RNF03 & Oferecer navegação simples entre as áreas principais da aplicação. \\ \hline
+RNF04 & Proteger as informações acadêmicas do usuário, conforme os mecanismos de segurança implementados. \\ \hline
+RNF05 & Apresentar respostas visuais claras para operações de cadastro, consulta e edição. \\ \hline
+\end{tabular}
+\end{table}
+
+O fluxo geral de utilização previsto começa com o acesso do estudante à
+aplicação e a consulta do painel inicial. A partir dele, o usuário pode
+cadastrar uma atividade, consultar a agenda, registrar uma nota ou iniciar
+uma sessão no modo foco. Quando uma tarefa é cadastrada, suas informações
+devem ficar disponíveis para consulta na área correspondente. O fluxo de
+atividade deve ser representado graficamente na Figura~\ref{fig:fluxo}.
+O arquivo vetorial do diagrama deve ser exportado do draw.io e colocado no
+diretório \texttt{Figuras}, com o nome \texttt{diagrama\_atividade.pdf}.
+
+\begin{figure}[ht]
+\centering
+\IfFileExists{Figuras/diagrama_atividade.pdf}{
+  \includegraphics[width=0.92\textwidth]{Figuras/diagrama_atividade.pdf}
+}{
+  \fbox{\parbox{0.88\textwidth}{\centering
+  Inserir aqui o diagrama de atividade vetorial exportado do draw.io.\\
+  Nome esperado: \texttt{Figuras/diagrama\_atividade.pdf}.}}
+}
+\caption{Fluxo geral de utilização do StudyFlow.}
+\label{fig:fluxo}
+\end{figure}
+
+\subsection{Descrição da proposta}
+
+O StudyFlow é proposto como uma aplicação de apoio à organização acadêmica.
+Na entrada do sistema, o estudante visualiza uma área inicial com um resumo
+das informações cadastradas e atalhos para as principais funcionalidades.
+A intenção é permitir que o usuário identifique rapidamente suas atividades
+e acesse as áreas de organização sem percorrer menus complexos. A tela inicial
+também funciona como ponto de partida para consultar os próximos compromissos
+e acompanhar o andamento da rotina de estudos.
+
+A área de agenda concentra a visualização de provas, trabalhos e demais
+compromissos cadastrados. O estudante pode consultar as datas e os horários
+associados às atividades, utilizando essas informações para organizar sua
+disponibilidade. A funcionalidade de tarefas permite registrar informações
+sobre uma atividade acadêmica, como título, disciplina, data e descrição.
+Esses dados auxiliam o usuário a manter uma lista de responsabilidades e
+a acompanhar o que precisa ser realizado.
+
+O módulo de notas permite registrar resultados obtidos nas disciplinas e
+consultar os valores cadastrados. A visualização tem como finalidade facilitar
+o acompanhamento do histórico acadêmico pelo próprio estudante. O sistema
+também prevê uma área de lembretes, na qual o usuário pode configurar avisos
+para atividades importantes. A disponibilidade e o comportamento efetivo das
+notificações dependem da implementação técnica da aplicação e das permissões
+concedidas pelo dispositivo ou navegador.
+
+O modo foco oferece um temporizador para organizar períodos de concentração
+e descanso. A proposta utiliza como referência o formato tradicional da
+técnica Pomodoro, com períodos de estudo intercalados por pausas. O usuário
+pode iniciar, pausar ou encerrar uma sessão conforme os controles apresentados
+na interface. A ferramenta é destinada a apoiar a organização do tempo e
+não deve ser interpretada como garantia de aumento de desempenho. Conforme
+os estudos discutidos na Seção 2, os efeitos das estratégias de pausa podem
+variar de acordo com o estudante e com a atividade realizada.
+
+A Figura~\ref{fig:telas} reúne as telas ilustrativas planejadas para o StudyFlow.
+A primeira tela apresenta a entrada da aplicação, com opções de acesso e
+criação de conta. A tela inicial concentra o resumo diário e os próximos
+eventos. A agenda organiza compromissos por data, enquanto a tela do modo
+foco apresenta o temporizador e os controles da sessão. As telas inferiores
+ilustram o acompanhamento de notas, o cadastro de uma nova tarefa, as
+configurações de lembretes e o perfil do usuário. Em conjunto, essas telas
+demonstram a organização visual proposta e a relação entre as principais
+funcionalidades. As imagens devem corresponder à versão efetivamente
+desenvolvida; recursos ainda não implementados devem ser identificados como
+propostos ou planejados.
+
+\begin{figure}[ht]
+\centering
+\IfFileExists{Figuras/StudyFlow.pdf}{
+  \includegraphics[width=\textwidth]{Figuras/StudyFlow.pdf}
+}{
+  \fbox{\parbox{0.88\textwidth}{\centering
+  Inserir as telas ilustrativas do StudyFlow neste local.\\
+  Nome esperado: \texttt{Figuras/StudyFlow.pdf}.}}
+}
+\caption{Telas ilustrativas da aplicação StudyFlow.}
+\label{fig:telas}
+\end{figure}
+
+O repositório do projeto, que deverá disponibilizar o código-fonte e as
+informações necessárias para compreender a aplicação, pode ser acessado em:
+\url{INSERIR_LINK_DO_REPOSITORIO_GITHUB}. Antes da entrega, substituir
+o texto indicado pelo endereço público correto do repositório. Caso o
+repositório ainda não esteja público, deve-se verificar com a equipe e com
+o professor qual forma de acesso será utilizada.
+
+\section{Resultados Esperados}
+
+Espera-se que o StudyFlow facilite a centralização das informações acadêmicas,
+permitindo que o estudante consulte tarefas, provas, trabalhos, notas e
+períodos de estudo em um único ambiente. Também se espera que a agenda e os
+lembretes contribuam para tornar os prazos mais visíveis, enquanto o modo
+foco ofereça uma opção estruturada para organizar sessões de concentração.
+Essas contribuições são expectativas do projeto e precisam ser verificadas
+por meio de testes de uso. Portanto, os valores apresentados na
+Tabela~\ref{tab:resultados} representam metas iniciais de avaliação, e não
+resultados experimentais já obtidos.
+
+\begin{table}[ht]
+\centering
+\caption{Indicadores e metas propostas para avaliação futura do StudyFlow.}
+\label{tab:resultados}
+\small
+\begin{tabular}{|p{4.0cm}|p{3.0cm}|p{4.8cm}|}
+\hline
+\textbf{Indicador} & \textbf{Meta inicial} & \textbf{Forma de avaliação} \\ \hline
+Facilidade para localizar tarefas & Pelo menos 80\% dos participantes & Teste de execução de tarefas com usuários. \\ \hline
+Compreensão da navegação & Pelo menos 80\% de avaliações positivas & Questionário após a utilização. \\ \hline
+Cadastro de atividade acadêmica & Pelo menos 90\% de conclusão das tentativas & Observação de tarefas de cadastro. \\ \hline
+Utilidade percebida do modo foco & Pelo menos 70\% de avaliações positivas & Questionário de percepção dos participantes. \\ \hline
+\end{tabular}
+\end{table}
+
+Como apresentado na Tabela~\ref{tab:resultados}, a avaliação deverá considerar
+tanto a execução de tarefas quanto a percepção dos estudantes sobre a interface
+e as funcionalidades. As metas percentuais foram definidas como referências
+iniciais para orientar os testes e poderão ser ajustadas após a definição
+do número de participantes e do protocolo de avaliação. A análise deverá
+identificar dificuldades de navegação, problemas no cadastro de informações
+e a utilidade percebida dos recursos. Somente após a realização desses testes
+será possível afirmar se as metas foram alcançadas e quais melhorias deverão
+ser incorporadas à aplicação.
+
+\section{Considerações Finais}
+
+Este trabalho apresentou a proposta do StudyFlow, uma aplicação voltada ao
+apoio da organização acadêmica de estudantes. Foram descritas as dificuldades
+que motivaram o projeto, os trabalhos relacionados, os requisitos funcionais
+e não funcionais e as principais funcionalidades planejadas. A proposta
+reúne agenda, gerenciamento de tarefas, acompanhamento de notas, lembretes
+e modo foco em uma interface direcionada à rotina escolar.
+
+A análise dos estudos relacionados contribuiu para delimitar o papel das
+funcionalidades de organização e do temporizador. Em especial, os trabalhos
+sobre pausas durante o estudo indicam que os efeitos das estratégias podem
+variar, motivo pelo qual o modo foco é apresentado como recurso de apoio,
+e não como garantia de melhor desempenho. Como continuidade, deverão ser
+finalizados e verificados os recursos da aplicação, realizados testes com
+estudantes e analisadas as percepções dos usuários. Essas etapas permitirão
+avaliar a usabilidade do StudyFlow e orientar futuras melhorias.
+
+
+\nocite{*}
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
